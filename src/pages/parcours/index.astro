@@ -1,0 +1,157 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../site';
+const FAQ = 'https://www.devenirenseignant.gouv.fr/reforme-du-recrutement-et-de-la-formation-initiale-des-professeurs-les-reponses-vos-questions-1523';
+const CRPE = 'https://www.devenirenseignant.gouv.fr/enseigner-de-la-maternelle-a-l-elementaire-le-crpe-1377';
+const LICENCES = 'https://www.devenirenseignant.gouv.fr/avant-le-concours-preparer-une-licence-pour-devenir-enseignant-1542';
+const M2E = 'https://www.devenirenseignant.gouv.fr/le-master-m2e-une-formation-professionnalisante-pour-les-futurs-enseignants-et-conseillers-d-1527';
+const PRIVE = 'https://www.devenirenseignant.gouv.fr/enseigner-dans-une-ecole-privee-sous-contrat-le-concours-d-acces-l-echelle-de-remuneration-des-1406';
+const CONTRACTUEL = 'https://www.devenirenseignant.gouv.fr/le-recrutement-contractuel-1118';
+
+const options = [
+  {
+    titre: 'L3 Professorat des écoles (LPE), là où elle ouvre en 2027',
+    etapes: 'BTS → L3 LPE (1 an) → CRPE 2028 → master M2E (2 ans)',
+    plus: ['Une licence pensée pour le métier : français, maths, toutes les matières de l\'école et des stages.', 'Même calendrier que le chemin conseillé.'],
+    moins: ['Presque toutes les L3 LPE n\'ouvrent qu\'en 2028. En 2027, seulement quelques sites (par exemple Cergy, ou Moulins).', 'Il faudra sans doute déménager.', 'Le concours spécial LPE (à partir de 2028) demande d\'avoir validé la L1 et la L2 de LPE : en entrant directement en L3, tu passerais le CRPE classique.'],
+    niveau: 3,
+  },
+  {
+    titre: 'Repartir en L2 Professorat des écoles en 2027',
+    etapes: 'BTS → L2 LPE (2027-2028) → L3 LPE (2028-2029) → CRPE 2029 → M2E',
+    plus: ['La L2 LPE ouvre en 2027 dans beaucoup d\'universités (Lille, Paris, Toulouse…).', 'Deux ans de préparation au lieu d\'un, avec plus de stages.'],
+    moins: ['Une année de plus avant le concours.', 'L\'accès au concours spécial LPE pour une entrée en L2 dépend d\'un arrêté pas encore publié : à confirmer.'],
+    niveau: 2,
+  },
+  {
+    titre: 'L3 Sciences de l\'éducation à distance (Cned avec Lyon 2 ou Rouen)',
+    etapes: 'BTS → L3 à distance (1 an) → CRPE 2028 → M2E',
+    plus: ['Accessible avec un bac+2, où que tu habites.', 'Compatible avec un petit job auprès d\'enfants (animation, surveillance).'],
+    moins: ['Demande beaucoup d\'autonomie.', 'Frais d\'inscription au Cned en plus de l\'université : voir la page du Cned.'],
+    niveau: 2,
+  },
+  {
+    titre: 'Licence professionnelle dans ton domaine, puis le CRPE',
+    etapes: 'BTS → licence pro (1 an) → CRPE 2028 → M2E',
+    plus: ['Une licence pro compte comme une licence pour le concours (question 19 de la FAQ officielle).', 'L\'entrée en licence pro après un BTS Commerce international est souvent naturelle.'],
+    moins: ['Rien sur l\'école dans le cursus : le concours se prépare seule, en plus (par exemple avec le Cned).', 'Plus difficile de réussir le CRPE du premier coup.'],
+    niveau: 3,
+  },
+  {
+    titre: 'Enseigner dans le privé sous contrat',
+    etapes: 'Même chemin, mais avec le concours de l\'enseignement privé, puis le master M2E dans un ISFEC',
+    plus: ['Mêmes conditions de diplôme (bac+3), concours académique lui aussi.', 'Des fonctions comparables au public, avec la même échelle de rémunération (c\'est le nom du concours).'],
+    moins: ['Concours et nombre de contrats différents du public : à regarder académie par académie.'],
+    niveau: 2,
+  },
+];
+---
+<Base title="Mon parcours après le BTS" page="parcours/">
+  <h1>Mon parcours après le BTS</h1>
+  <p class="lead">Avec un BTS (bac+2), il te manque une année pour passer le concours : depuis la réforme, le CRPE se passe en fin de licence (bac+3).</p>
+
+  <div class="note">
+    <p><strong>Ce qui a changé avec la réforme.</strong> Depuis 2026, le concours de professeur des écoles (CRPE) est ouvert dès la 3e année de licence. Le concours à bac+5 existe encore en 2026 et 2027, puis disparaît. En 2028 (ton année), seul le concours bac+3 restera, plus un concours spécial pour les étudiants de la licence Professorat des écoles.</p>
+  </div>
+
+  <h2>Le chemin conseillé</h2>
+  <ol class="timeline">
+    <li>
+      <span class="dot">1</span>
+      <p class="when">Printemps 2027 · candidatures (dates à confirmer)</p>
+      <h3>Postuler en L3 dans plusieurs universités</h3>
+      <p>Une L3 Sciences de l'éducation (souvent avec un parcours « enseignement » ou une préparation au CRPE), ou une L3 Professorat des écoles là où elle ouvre en 2027. Candidature sur dossier, sur eCandidat ou la plateforme de l'université. Pas de Parcoursup : il ne sert qu'à l'entrée en L1.</p>
+      <p class="small"><span class="badge info">Condition</span> Avoir le BTS en juin 2027. L'admission avec un BTS non scientifique se fait au cas par cas : certaines universités demandent un BTS « du champ social » ou une expérience dans l'éducation.</p>
+    </li>
+    <li>
+      <span class="dot">2</span>
+      <p class="when">Septembre 2027 à juin 2028 · 1 an</p>
+      <h3>L3 + préparation au concours</h3>
+      <p>Beaucoup d'universités proposent un module de préparation au CRPE en L3. Inscription au concours à l'automne 2027 sur Cyclades (dates 2028 à confirmer : pour 2027, c'était du 1er octobre au 2 décembre 2026).</p>
+      <p class="small"><span class="badge info">Condition</span> Être inscrite en L3 à la date des résultats des écrits. Si tu es reçue sans avoir validé ta licence, tu gardes le concours un an.</p>
+    </li>
+    <li>
+      <span class="dot">3</span>
+      <p class="when">Printemps 2028</p>
+      <h3>Le CRPE bac+3</h3>
+      <p>Deux écrits (« mathématiques, français » et « autres domaines d'enseignement »), puis deux oraux (un exposé et un entretien). Le concours est académique : tu choisis une académie, et tu y seras affectée.</p>
+      <p class="small"><span class="badge info">À prévoir</span> Une attestation de secourisme (PSC) et une attestation de 50 m de natation, à fournir au plus tard aux résultats.</p>
+    </li>
+    <li>
+      <span class="dot">4</span>
+      <p class="when">Septembre 2028 à juin 2030 · 2 ans</p>
+      <h3>Master M2E rémunéré</h3>
+      <p>M1 : élève fonctionnaire, environ 1 400 € nets par mois et 12 semaines de stage. M2 : fonctionnaire stagiaire à mi-temps devant une classe, environ 1 800 € nets par mois. Le niveau B2 dans une langue étrangère fait partie du master.</p>
+    </li>
+    <li>
+      <span class="dot hollow">✓</span>
+      <p class="when">Septembre 2030</p>
+      <h3>Titulaire, ta classe à toi</h3>
+      <p>À partir de 2 100 € nets par mois, avec un engagement de 4 ans dans la fonction publique.</p>
+    </li>
+  </ol>
+  <details class="card">
+    <summary>Pourquoi ce choix</summary>
+    <p><strong>Avantages :</strong> c'est le plus rapide (concours dès 2028), beaucoup d'universités dans toutes les régions, et toutes les licences donnent accès au CRPE.</p>
+    <p><strong>Inconvénients :</strong> une seule année pour préparer le concours, et l'admission en L3 avec un BTS Commerce international n'est pas automatique.</p>
+    <p><strong>Difficulté :</strong> <span class="badge warn">moyenne</span> Postule dans plusieurs universités pour multiplier tes chances.</p>
+  </details>
+  <p class="small muted">Sources : <a href={CRPE}>Le CRPE</a>, <a href={LICENCES}>Préparer une licence</a>, <a href={M2E}>Le master M2E</a>, <a href={FAQ}>Questions-réponses sur la réforme</a>.</p>
+
+  <h2>Les autres chemins</h2>
+  {options.map(o => (
+    <details class="card">
+      <summary>{o.titre}</summary>
+      <p class="small"><strong>Étapes :</strong> {o.etapes}</p>
+      <p><strong>Avantages</strong></p>
+      <ul>{o.plus.map(p => <li>{p}</li>)}</ul>
+      <p><strong>Inconvénients</strong></p>
+      <ul>{o.moins.map(p => <li>{p}</li>)}</ul>
+      <p><strong>Difficulté :</strong> <span class={`badge ${o.niveau === 3 ? 'danger' : 'warn'}`}>{o.niveau === 3 ? 'élevée' : 'moyenne'}</span></p>
+    </details>
+  ))}
+  <p class="small muted">Sources : <a href={FAQ}>Questions-réponses sur la réforme</a> (questions 1, 19, 32, 52), <a href={PRIVE}>Le privé sous contrat</a>.</p>
+
+  <h3>Les voies qui ne marchent pas tout de suite avec un BTS</h3>
+  <ul>
+    <li><strong>Professeur contractuel</strong> (sans concours) : il faut une licence (bac+3) pour enseigner à l'école. Possible après ta L3, par exemple en attendant de repasser le concours. <a href={CONTRACTUEL}>Source</a>.</li>
+    <li><strong>Assistant d'éducation en préprofessionnalisation</strong> : le dispositif n'accepte plus de nouveaux étudiants depuis la rentrée 2024. Tu peux par contre postuler comme assistante d'éducation (surveillance) pendant tes études ; les boursiers sont prioritaires.</li>
+    <li><strong>Master MEEF</strong> : plus d'inscription en M1 depuis la rentrée 2026, il est remplacé par le master M2E.</li>
+    <li><strong>Troisième concours</strong> (reconversion) : il faut 5 ans d'expérience professionnelle dans le privé. Une piste pour plus tard seulement.</li>
+  </ul>
+
+  <h3>Et si je rate le concours en 2028 ?</h3>
+  <p>Ce n'est pas grave, on peut le repasser. Le ministère conseille de candidater en master sur <a href="https://www.monmaster.gouv.fr/">Mon Master</a> en même temps, sans attendre les résultats : certaines universités ouvrent leur master M2E aux non-reçus (sans le salaire), pour se préparer à nouveau. Avec ta licence, tu pourras aussi devenir contractuelle.</p>
+
+  <h3>Une L2 ou une remise à niveau est-elle parfois exigée ?</h3>
+  <p>Ça dépend de l'université : chaque commission étudie le dossier. Certaines n'admettent de droit en L3 que leurs propres étudiants de L2 (Nantes, par exemple) et étudient les autres profils au cas par cas. Si ta candidature en L3 est refusée, tu peux demander une entrée en L2 sur la même plateforme. C'est pour ça qu'il vaut mieux postuler dans plusieurs universités.</p>
+
+  <h2>Les atouts à construire dès maintenant</h2>
+  <div class="grid two">
+    <div class="card">
+      <h3>Le BAFA</h3>
+      <p>Diplôme d'animatrice, dès 16 ans : 8 jours de formation, 14 jours de stage pratique, puis 6 jours d'approfondissement. Idéal pour les vacances scolaires. <a href="https://www.jeunes.gouv.fr/bafa-bafd">jeunes.gouv.fr</a></p>
+    </div>
+    <div class="card">
+      <h3>Le Service civique</h3>
+      <p>De 16 à 25 ans, 6 à 12 mois, au moins 24 h par semaine, environ 620 € par mois, sans condition de diplôme. Cherche les missions liées à l'éducation sur le site officiel. <a href="https://www.service-civique.gouv.fr/">service-civique.gouv.fr</a></p>
+    </div>
+    <div class="card">
+      <h3>Soutien scolaire et animation</h3>
+      <p>Aide aux devoirs, accueil périscolaire, centre de loisirs, colonies : chaque expérience régulière avec des enfants compte dans ton dossier.</p>
+    </div>
+    <div class="card">
+      <h3>Observer une classe</h3>
+      <p>Demande au directeur ou à la directrice d'une école près de chez toi si tu peux passer quelques jours en observation. Garde une attestation.</p>
+    </div>
+  </div>
+
+  <h3>Valoriser ton BTS Commerce international</h3>
+  <ul>
+    <li><strong>Les langues</strong> : le master M2E demande le niveau B2 dans une langue étrangère, et la langue vivante fait partie des matières que tu enseigneras.</li>
+    <li><strong>L'ouverture interculturelle</strong> : utile dans des classes où les élèves viennent d'horizons très différents.</li>
+    <li><strong>Le sens de la relation</strong> : expliquer, convaincre, rassurer. C'est ce qu'on attend dans les échanges avec les familles.</li>
+    <li><strong>La gestion de projet</strong> : organiser une sortie ou un projet de classe, c'est planifier, budgéter et coordonner.</li>
+  </ul>
+  <p>Tu trouveras des exemples de phrases dans <a href={url('dossier/')}>Mon dossier</a>.</p>
+</Base>

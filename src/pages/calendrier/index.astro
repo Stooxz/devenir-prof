@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import events from '../../../data/calendrier.json';
+
+type E = (typeof events)[number] & { date?: string; fin?: string; mois?: string; finMois?: string };
+const all = (events as E[]).map(e => ({ ...e, tri: e.date || `${e.mois}-01` })).sort((a, b) => a.tri.localeCompare(b.tri));
+const jour = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const mois = (ym: string) => new Date(ym + '-15T12:00:00').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+const quand = (e: E) => e.date
+  ? (e.fin ? `Du ${jour(e.date)} au ${jour(e.fin)}` : jour(e.date))
+  : (e.finMois && e.finMois !== e.mois ? `${/^[aeiou]/.test(mois(e.mois!)) ? "D'" : 'De '}${mois(e.mois!)} à ${mois(e.finMois)}` : mois(e.mois!));
+const TYPES: Record<string, string> = { concours: 'Concours', plateforme: 'Plateforme', candidature: 'Candidatures', 'portes-ouvertes': 'Portes ouvertes', perso: 'Ton parcours' };
+---
+<Base title="Calendrier 2026-2027" page="calendrier/">
+  <h1>Calendrier 2026-2027</h1>
+  <p class="lead">Les dates clés jusqu'à ton entrée en master. Les dates confirmées ont leur jour exact. Les autres sont des repères, marqués « à confirmer ».</p>
+
+  <ol class="timeline" id="cal">
+    {all.map(e => (
+      <li data-start={e.date || ''} data-end={e.fin || ''} data-month={e.mois || ''} data-end-month={e.finMois || ''}>
+        <span class={`dot ${e.statut === 'confirmé' ? '' : 'hollow'}`} aria-hidden="true"></span>
+        <p class="when">{quand(e)}</p>
+        <h2 class="ev-title">{e.titre}</h2>
+        <p class="ev-badges">
+          <span class="badge grey">{TYPES[e.type]}</span>
+          {e.statut === 'confirmé' ? <span class="badge ok">Confirmé</span> : <span class="badge warn">À confirmer</span>}
+          <span class="badge info" data-countdown></span>
+        </p>
+        <p>{e.detail}</p>
+        {e.source && <p class="small"><a href={e.source} target="_blank" rel="noopener">Source officielle<span class="visually-hidden"> (nouvel onglet)</span></a></p>}
+      </li>
+    ))}
+  </ol>
+</Base>
+
+<script>
+  import { daysUntil } from '../../lib/store';
+  const lastDay = (ym: string) => { const [y, m] = ym.split('-').map(Number); return new Date(y, m, 0).getDate(); };
+  for (const li of document.querySelectorAll<HTMLLIElement>('#cal > li')) {
+    const { start, end, month, endMonth } = li.dataset;
+    const badge = li.querySelector<HTMLElement>('[data-countdown]')!;
+    const from = start || `${month}-01`;
+    const to = end || start || `${endMonth || month}-${String(lastDay(endMonth || month!)).padStart(2, '0')}`;
+    const a = daysUntil(from)!, b = daysUntil(to)!;
+    if (b < 0) { badge.textContent = 'Passé'; badge.className = 'badge grey'; li.classList.add('past'); }
+    else if (a <= 0) { badge.textContent = start ? "En cours" : 'Ce mois-ci ou bientôt'; badge.className = 'badge ok'; }
+    else if (start) { badge.textContent = a === 1 ? 'Demain' : `Dans ${a} jours`; if (a < 14) badge.className = 'badge warn'; }
+    else { const m = Math.max(1, Math.round(a / 30.4)); badge.textContent = `Dans environ ${m} mois`; }
+  }
+</script>
+
+<style>
+  .ev-title { font-size: 1.1rem; margin: .1rem 0 .35rem; }
+  .ev-badges { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .4rem; }
+  .ev-badges .badge:empty { display: none; }
+  #cal > li.past { opacity: .6; }
+</style>

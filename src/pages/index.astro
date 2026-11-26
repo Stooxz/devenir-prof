@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import { Content as Message } from '../../content/accueil.md';
+import { url } from '../site';
+import formations from '../../data/formations.json';
+---
+<Base title="Accueil" page="">
+  <h1>Devenir professeure des écoles</h1>
+  <div class="card message">
+    <Message />
+  </div>
+
+  <h2>Ton parcours en 4 étapes</h2>
+  <p class="muted">De ton BTS jusqu'à ta propre classe. Le détail et les autres chemins possibles sont sur la page <a href={url('parcours/')}>Mon parcours</a>.</p>
+  <ol class="timeline">
+    <li>
+      <span class="dot">1</span>
+      <p class="when">Printemps et juin 2027</p>
+      <h3>Diplôme du BTS et candidatures en 3e année de licence</h3>
+      <p>Tu postules en L3 (Sciences de l'éducation, ou Professorat des écoles là où la L3 ouvre en 2027) sur eCandidat ou la plateforme de chaque université. Toutes les licences permettent de passer le concours.</p>
+    </li>
+    <li>
+      <span class="dot">2</span>
+      <p class="when">Septembre 2027 à juin 2028</p>
+      <h3>L3 et préparation du concours</h3>
+      <p>Tu t'inscris au CRPE à l'automne 2027 (sur Cyclades), puis tu passes les écrits au printemps 2028 et les oraux en mai-juin. Il suffit d'être inscrite en L3 pour concourir.</p>
+    </li>
+    <li>
+      <span class="dot">3</span>
+      <p class="when">Septembre 2028 à juin 2030</p>
+      <h3>Master M2E payé, si tu es reçue</h3>
+      <p>Deux ans de master avec des stages en école : environ 1 400 € nets par mois en M1, puis environ 1 800 € nets par mois en M2, à mi-temps devant une classe.</p>
+    </li>
+    <li>
+      <span class="dot">4</span>
+      <p class="when">Septembre 2030</p>
+      <h3>Professeure des écoles titulaire</h3>
+      <p>Ta propre classe, de la petite section au CM2, à partir de 2 100 € nets par mois.</p>
+    </li>
+  </ol>
+  <p class="small muted">Les dates 2028 et 2030 se déduisent du calendrier officiel actuel. Le calendrier précis du concours 2028 n'est pas encore publié.</p>
+
+  <h2>Par où commencer</h2>
+  <div class="grid two">
+    <a class="card link-card" href={url('postuler/')}><strong>Où postuler</strong><span class="muted">{formations.length} formations vérifiées, partout en France, avec des filtres.</span></a>
+    <a class="card link-card" href={url('calendrier/')}><strong>Les dates clés</strong><span class="muted">Ce qui arrive, et dans combien de jours.</span></a>
+    <a class="card link-card" href={url('dossier/')}><strong>Préparer ton dossier</strong><span class="muted">Les pièces à réunir et une trame de lettre de motivation.</span></a>
+    <a class="card link-card" href={url('candidatures/')}><strong>Suivre tes candidatures</strong><span class="muted">Statuts, échéances et sauvegardes, sur ton téléphone.</span></a>
+  </div>
+</Base>
+
+<style>
+  .message { font-size: 1.08rem; border-left: 5px solid var(--accent); }
+  .link-card { display: flex; flex-direction: column; gap: .3rem; text-decoration: none; color: var(--ink); margin: 0; }
+  .link-card:hover { border-color: var(--accent); }
+  .link-card strong { font-family: var(--font-title); font-size: 1.1rem; color: var(--accent); }
+</style>

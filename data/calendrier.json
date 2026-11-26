@@ -1,0 +1,121 @@
+[
+  {
+    "date": "2026-12-02",
+    "titre": "Clôture des inscriptions au CRPE 2027",
+    "detail": "Jusqu'au mercredi 2 décembre 2026, 12 h, sur Cyclades. Pas pour toi cette année (il faut être en L3), mais c'est le repère pour le CRPE 2028.",
+    "statut": "confirmé",
+    "type": "concours",
+    "source": "https://www.devenirenseignant.gouv.fr/le-calendrier-des-concours-de-recrutement-de-professeurs-des-ecoles-de-la-session-2027-1091"
+  },
+  {
+    "date": "2026-12-17",
+    "titre": "Carte des formations Parcoursup 2027 en ligne",
+    "detail": "Utile seulement si tu choisis de repartir en 1re année de licence (L1), par exemple en LPE.",
+    "statut": "confirmé",
+    "type": "plateforme",
+    "source": "https://www.parcoursup.gouv.fr/calendrier"
+  },
+  {
+    "date": "2027-01-18",
+    "fin": "2027-03-11",
+    "titre": "Parcoursup : inscription et vœux",
+    "detail": "Du lundi 18 janvier au jeudi 11 mars 2027. Confirmation des vœux jusqu'au jeudi 1er avril 2027. Seulement pour une entrée en L1.",
+    "statut": "confirmé",
+    "type": "plateforme",
+    "source": "https://www.parcoursup.gouv.fr/calendrier"
+  },
+  {
+    "date": "2027-01-23",
+    "titre": "Portes ouvertes de l'Université de Limoges",
+    "detail": "Samedi 23 janvier 2027, de 9 h à 17 h (faculté des lettres et sciences humaines, licence Sciences de l'éducation).",
+    "statut": "confirmé",
+    "type": "portes-ouvertes",
+    "source": "https://www.flsh.unilim.fr/licence/sciences-de-leducation/"
+  },
+  {
+    "date": "2027-02-04",
+    "fin": "2027-02-05",
+    "titre": "Journées des universités à Strasbourg",
+    "detail": "Les 4 et 5 février 2027, au parc des expositions de Strasbourg.",
+    "statut": "confirmé",
+    "type": "portes-ouvertes",
+    "source": "https://inspe.unistra.fr/formation/licences/licence-sciences-de-leducation-et-de-la-formation/"
+  },
+  {
+    "date": "2027-02-13",
+    "titre": "Portes ouvertes de l'INSPÉ de Strasbourg",
+    "detail": "Samedi 13 février 2027, campus de la Meinau.",
+    "statut": "confirmé",
+    "type": "portes-ouvertes",
+    "source": "https://inspe.unistra.fr/formation/licences/licence-sciences-de-leducation-et-de-la-formation/"
+  },
+  {
+    "date": "2027-03-30",
+    "fin": "2027-03-31",
+    "titre": "Écrits du CRPE 2027",
+    "detail": "Mardi 30 et mercredi 31 mars 2027. Pas pour toi cette année, mais c'est le repère pour les écrits de 2028.",
+    "statut": "confirmé",
+    "type": "concours",
+    "source": "https://www.devenirenseignant.gouv.fr/le-calendrier-des-concours-de-recrutement-de-professeurs-des-ecoles-de-la-session-2027-1091"
+  },
+  {
+    "titre": "Candidatures en L3 (eCandidat ou plateforme de chaque université)",
+    "detail": "Calendrier 2027 pas encore publié. En 2026, c'était par exemple du 22 avril au 27 mai (Lille), du 11 au 18 mai (Paris Cité), du 10 mai au 10 septembre (Sorbonne Paris Nord). Surveille chaque université dès mars.",
+    "statut": "à confirmer",
+    "type": "candidature",
+    "source": "https://formation.univ-lille.fr/fr/offre-de-formation/licence-lmd-XA/licence-sciences-de-l-education-et-de-la-formation-MG002716.html",
+    "mois": "2027-04",
+    "finMois": "2027-06"
+  },
+  {
+    "titre": "Examens et diplôme du BTS",
+    "detail": "Garde une copie de ton attestation de réussite : les universités la demandent pour valider l'entrée en L3.",
+    "statut": "à confirmer",
+    "type": "perso",
+    "source": "",
+    "mois": "2027-06",
+    "finMois": "2027-06"
+  },
+  {
+    "titre": "Rentrée en L3",
+    "detail": "Inscris-toi aussi au module de préparation au CRPE s'il existe dans ton université.",
+    "statut": "à confirmer",
+    "type": "perso",
+    "source": "https://www.devenirenseignant.gouv.fr/avant-le-concours-preparer-une-licence-pour-devenir-enseignant-1542",
+    "mois": "2027-09"
+  },
+  {
+    "titre": "Inscription au CRPE 2028 sur Cyclades",
+    "detail": "Calendrier 2028 pas encore publié. Pour la session 2027, les inscriptions ont eu lieu du 1er octobre au 2 décembre 2026 (clôture prolongée).",
+    "statut": "à confirmer",
+    "type": "concours",
+    "source": "https://www.devenirenseignant.gouv.fr/reforme-du-recrutement-et-de-la-formation-initiale-des-professeurs-les-reponses-vos-questions-1523",
+    "mois": "2027-10",
+    "finMois": "2027-12"
+  },
+  {
+    "titre": "Mon Master : candidater au cas où (plan B)",
+    "detail": "Calendrier 2028 pas encore publié. En 2026, les candidatures avaient lieu du 17 février au 17 mars. Le ministère conseille de candidater sans attendre les résultats du concours.",
+    "statut": "à confirmer",
+    "type": "plateforme",
+    "source": "https://information.monmaster.gouv.fr/calendrier/",
+    "mois": "2028-02",
+    "finMois": "2028-03"
+  },
+  {
+    "titre": "Écrits du CRPE 2028",
+    "detail": "Date pas encore publiée. Repère : fin mars en 2027 (30 et 31 mars). Les oraux suivent entre mai et juin.",
+    "statut": "à confirmer",
+    "type": "concours",
+    "source": "https://www.devenirenseignant.gouv.fr/le-calendrier-des-concours-de-recrutement-de-professeurs-des-ecoles-de-la-session-2027-1091",
+    "mois": "2028-03"
+  },
+  {
+    "titre": "Entrée en master M2E, rémunérée (si reçue au CRPE)",
+    "detail": "M1 : environ 1 400 € nets par mois et 12 semaines de stage. M2 : environ 1 800 € nets par mois, à mi-temps devant une classe.",
+    "statut": "à confirmer",
+    "type": "perso",
+    "source": "https://www.devenirenseignant.gouv.fr/le-master-m2e-une-formation-professionnalisante-pour-les-futurs-enseignants-et-conseillers-d-1527",
+    "mois": "2028-09"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "groupe": "Concours et réforme (ministère de l'Éducation nationale)",
+    "liens": [
+      { "titre": "Enseigner de la maternelle à l'élémentaire : le CRPE (conditions bac+3 et bac+5)", "url": "https://www.devenirenseignant.gouv.fr/enseigner-de-la-maternelle-a-l-elementaire-le-crpe-1377", "consulteLe": "2026-11-26" },
+      { "titre": "Questions-réponses : la réforme de la formation initiale et du recrutement", "url": "https://www.devenirenseignant.gouv.fr/reforme-du-recrutement-et-de-la-formation-initiale-des-professeurs-les-reponses-vos-questions-1523", "consulteLe": "2026-11-26" },
+      { "titre": "Calendrier du CRPE, session 2027", "url": "https://www.devenirenseignant.gouv.fr/le-calendrier-des-concours-de-recrutement-de-professeurs-des-ecoles-de-la-session-2027-1091", "consulteLe": "2026-11-26" },
+      { "titre": "Inscrivez-vous aux concours (Cyclades)", "url": "https://www.devenirenseignant.gouv.fr/inscrivez-vous-aux-concours-de-recrutement-d-enseignants-1061", "consulteLe": "2026-11-26" },
+      { "titre": "Avant le concours : préparer une licence (LPE, licences disciplinaires)", "url": "https://www.devenirenseignant.gouv.fr/avant-le-concours-preparer-une-licence-pour-devenir-enseignant-1542", "consulteLe": "2026-11-26" },
+      { "titre": "Après le concours : le master M2E rémunéré", "url": "https://www.devenirenseignant.gouv.fr/le-master-m2e-une-formation-professionnalisante-pour-les-futurs-enseignants-et-conseillers-d-1527", "consulteLe": "2026-11-26" },
+      { "titre": "Enseigner dans une école privée sous contrat", "url": "https://www.devenirenseignant.gouv.fr/enseigner-dans-une-ecole-privee-sous-contrat-le-concours-d-acces-l-echelle-de-remuneration-des-1406", "consulteLe": "2026-11-26" },
+      { "titre": "Devenir enseignant contractuel", "url": "https://www.devenirenseignant.gouv.fr/le-recrutement-contractuel-1118", "consulteLe": "2026-11-26" }
+    ]
+  },
+  {
+    "groupe": "Métier et rémunération",
+    "liens": [
+      { "titre": "Être professeur des écoles (missions, horaires, carrière)", "url": "https://www.devenirenseignant.gouv.fr/etre-professeur-des-ecoles-67", "consulteLe": "2026-11-26" },
+      { "titre": "Une rémunération qui évolue tout au long de la carrière", "url": "https://www.devenirenseignant.gouv.fr/une-remuneration-qui-evolue-tout-au-long-de-la-carriere-64", "consulteLe": "2026-11-26" }
+    ]
+  },
+  {
+    "groupe": "Plateformes de candidature",
+    "liens": [
+      { "titre": "Parcoursup : calendrier 2027", "url": "https://www.parcoursup.gouv.fr/calendrier", "consulteLe": "2026-11-26" },
+      { "titre": "Mon Master : calendrier (2026, celui de 2027 n'est pas publié)", "url": "https://information.monmaster.gouv.fr/calendrier/", "consulteLe": "2026-11-26" }
+    ]
+  },
+  {
+    "groupe": "Listes officielles de formations (Onisep)",
+    "liens": [
+      { "titre": "Licence mention sciences de l'éducation et de la formation (48 établissements)", "url": "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/licence-mention-sciences-de-l-education-et-de-la-formation", "consulteLe": "2026-11-26" },
+      { "titre": "Licence mention professorat des écoles (113 établissements)", "url": "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/licence-mention-professorat-des-ecoles", "consulteLe": "2026-11-26" }
+    ]
+  },
+  {
+    "groupe": "Expériences avec des enfants",
+    "liens": [
+      { "titre": "S'inscrire au BAFA (jeunes.gouv.fr)", "url": "https://www.jeunes.gouv.fr/bafa-bafd", "consulteLe": "2026-11-26" },
+      { "titre": "Site officiel du Service civique", "url": "https://www.service-civique.gouv.fr/", "consulteLe": "2026-11-26" },
+      { "titre": "Engagement de Service civique (service-public.gouv.fr)", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F13278", "consulteLe": "2026-11-26" }
+    ]
+  }
+]

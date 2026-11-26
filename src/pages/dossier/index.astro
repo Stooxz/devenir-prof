@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+const pieces = [
+  { id: 'cv', titre: 'CV à jour', detail: 'Une page. Mets en avant tout ce qui touche aux enfants, à la transmission et aux langues.' },
+  { id: 'lettre', titre: 'Lettre de motivation', detail: 'Une par université, adaptée à la formation (trame plus bas).' },
+  { id: 'releves', titre: 'Relevés de notes post-bac', detail: 'Tes relevés de 1re année de BTS, et ceux de 2e année dès que tu les as.' },
+  { id: 'bulletins', titre: 'Bulletins de BTS', detail: 'Les bulletins semestriels avec les appréciations des professeurs.' },
+  { id: 'bac', titre: 'Relevé de notes et diplôme du bac', detail: 'Souvent demandés, même après un BTS.' },
+  { id: 'attestation', titre: "Attestation d'inscription en BTS ou de réussite", detail: "Certificat de scolarité 2026-2027 au moment de candidater, puis attestation de réussite au BTS dès les résultats." },
+  { id: 'experiences', titre: 'Preuves de tes expériences avec des enfants', detail: 'Attestations de stage, de bénévolat, BAFA, contrat d\'animation, Service civique…' },
+  { id: 'identite', titre: "Pièce d'identité", detail: 'Une copie lisible, en un seul fichier PDF.' },
+  { id: 'photo', titre: "Photo d'identité numérique", detail: 'Parfois demandée au moment de l\'inscription.' },
+  { id: 'secours', titre: 'Attestation PSC (premiers secours)', detail: 'Pas pour la licence, mais obligatoire pour le CRPE : autant la passer tôt.' },
+  { id: 'natation', titre: 'Attestation de natation (50 m)', detail: 'Elle aussi obligatoire pour le CRPE. Une piscine municipale peut la délivrer.' },
+];
+---
+<Base title="Mon dossier" page="dossier/">
+  <h1>Mon dossier</h1>
+  <p class="lead">Les pièces à réunir pour candidater en licence, et de quoi écrire ta lettre. Coche au fur et à mesure : c'est mémorisé sur ton téléphone.</p>
+
+  <h2>Les pièces à réunir</h2>
+  <p class="small muted" aria-live="polite"><span id="done">0</span> sur {pieces.length} prêtes</p>
+  <ul class="checklist">
+    {pieces.map(p => (
+      <li class="card">
+        <input type="checkbox" id={`p-${p.id}`} data-piece={p.id} />
+        <label for={`p-${p.id}`}><span>{p.titre}</span><span class="small muted">{p.detail}</span></label>
+      </li>
+    ))}
+  </ul>
+  <p class="small muted">La liste exacte change selon l'université : vérifie-la sur la plateforme au moment de candidater. Les attestations PSC et natation sont exigées pour le CRPE (<a href="https://www.devenirenseignant.gouv.fr/enseigner-de-la-maternelle-a-l-elementaire-le-crpe-1377">source</a>).</p>
+
+  <h2>Conseils</h2>
+  <ul>
+    <li>Scanne chaque document en PDF lisible, et nomme les fichiers clairement (par exemple « NOM_releve_BTS1.pdf »).</li>
+    <li>Postule dans plusieurs universités : l'entrée en L3 après un BTS se décide au cas par cas.</li>
+    <li>Note chaque date limite dans <a href="../candidatures/">Mes candidatures</a> dès qu'elle est publiée.</li>
+    <li>Fais relire ta lettre par quelqu'un, à voix haute.</li>
+    <li>Garde une copie de tout ce que tu envoies, avec la date.</li>
+  </ul>
+
+  <h2>Trame de lettre de motivation</h2>
+  <p>Une trame à compléter, pas un texte tout fait : les passages entre crochets sont à toi. Une lettre sincère et précise vaut mieux qu'une lettre parfaite.</p>
+  <div class="card letter" id="trame">
+<p>[Prénom Nom]<br />[Adresse e-mail] · [Téléphone]</p>
+<p>[Ville], le [date]</p>
+<p><strong>Objet : candidature en [3e année de licence ___] à [université]</strong></p>
+<p>Madame, Monsieur,</p>
+<p><strong>1. Qui tu es et ce que tu demandes.</strong> Actuellement en deuxième année de BTS Commerce international à [établissement], je souhaite intégrer la [L3 ___] de [université] à la rentrée 2027, afin de préparer le concours de professeur des écoles.</p>
+<p><strong>2. D'où vient ton projet.</strong> [Un moment précis où tu as su que tu voulais enseigner : une expérience, une personne, une situation avec des enfants.]</p>
+<p><strong>3. Ce que tu as déjà fait avec des enfants.</strong> [Expérience 1 : où, combien de temps, ce que tu faisais.] [Ce que tu en as appris.]</p>
+<p><strong>4. Ce que ton BTS t'apporte.</strong> [Choisis deux ou trois atouts parmi les exemples ci-dessous, avec un exemple concret pour chacun.]</p>
+<p><strong>5. Pourquoi cette formation.</strong> [Un ou deux éléments précis de la formation : parcours, stage, préparation au CRPE, ville.]</p>
+<p>Je me tiens à votre disposition pour un entretien et vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.</p>
+<p>[Signature]</p>
+  </div>
+  <div class="actions"><button type="button" class="btn secondary" id="copy">Copier la trame</button></div>
+
+  <h3>Exemples de phrases pour valoriser ton parcours</h3>
+  <p class="small muted">À adapter avec tes propres exemples : une phrase n'a de valeur que si tu peux la raconter à l'oral.</p>
+  <div class="grid two">
+    <div class="card"><h4>Les langues</h4><p>« Mon BTS m'a fait pratiquer [langue] au quotidien, jusqu'au niveau [niveau]. J'aimerais transmettre ce goût des langues aux élèves dès le plus jeune âge. »</p></div>
+    <div class="card"><h4>L'ouverture interculturelle</h4><p>« En travaillant avec des interlocuteurs de [pays/cultures], j'ai appris à adapter ma façon de communiquer. C'est une attention que je veux porter à chaque élève, quelle que soit son histoire. »</p></div>
+    <div class="card"><h4>La relation et l'écoute</h4><p>« Mes stages en entreprise m'ont appris à écouter avant de répondre, et à expliquer simplement. Ces qualités me semblent essentielles dans le dialogue avec les familles. »</p></div>
+    <div class="card"><h4>L'organisation</h4><p>« J'ai organisé [projet, salon, événement] : planifier, respecter un budget et coordonner plusieurs personnes. Je pourrai m'en servir pour monter des projets de classe et des sorties. »</p></div>
+    <div class="card"><h4>Le changement de voie</h4><p>« Le commerce international m'a beaucoup appris, mais c'est auprès des enfants, lors de [expérience], que je me suis sentie à ma place. Ce choix est réfléchi et mûri. »</p></div>
+    <div class="card"><h4>La persévérance</h4><p>« Je sais que l'entrée dans le métier demande un concours exigeant. Je m'y prépare déjà en [BAFA, observation en classe, révisions en français et en mathématiques]. »</p></div>
+  </div>
+</Base>
+
+<script>
+  const KEY = 'devenir-prof:dossier';
+  const boxes = [...document.querySelectorAll<HTMLInputElement>('[data-piece]')];
+  let state: Record<string, boolean> = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { /* stockage indisponible */ }
+  const done = document.getElementById('done')!;
+  const refresh = () => (done.textContent = String(boxes.filter(b => b.checked).length));
+  for (const b of boxes) {
+    b.checked = !!state[b.dataset.piece!];
+    b.addEventListener('change', () => {
+      state[b.dataset.piece!] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* stockage indisponible */ }
+      refresh();
+    });
+  }
+  refresh();
+
+  document.getElementById('copy')!.addEventListener('click', async e => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    const text = [...document.querySelectorAll('#trame p')].map(p => (p as HTMLElement).innerText).join('\n\n');
+    try { await navigator.clipboard.writeText(text); btn.textContent = 'Trame copiée ✓'; }
+    catch { btn.textContent = 'Copie impossible : sélectionne le texte à la main'; }
+    setTimeout(() => (btn.textContent = 'Copier la trame'), 3000);
+  });
+</script>
+
+<style>
+  .checklist { list-style: none; padding: 0; margin: 0 0 1rem; }
+  .checklist li { display: flex; gap: .8rem; align-items: flex-start; padding: .8rem 1rem; margin-bottom: .6rem; }
+  .checklist input { width: 24px; height: 24px; min-height: 0; margin: .15rem 0 0; accent-color: var(--accent); flex: none; }
+  .checklist label { display: flex; flex-direction: column; font-weight: 600; font-size: 1rem; margin: 0; cursor: pointer; }
+  .checklist label .small { font-weight: 400; }
+  .checklist li:has(input:checked) { background: var(--ok-soft); border-color: #b9dcc4; }
+  .letter { font-size: .95rem; white-space: normal; }
+  h4 { font-family: var(--font-title); margin: 0 0 .4rem; font-size: 1rem; }
+</style>

@@ -1,0 +1,14 @@
+{
+  "name": "Devenir prof des écoles",
+  "short_name": "Devenir prof",
+  "description": "Le chemin pour devenir professeure des écoles après un BTS, avec le suivi de tes candidatures.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f1",
+  "theme_color": "#1f5c4a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

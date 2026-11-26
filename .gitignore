@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+# Sauvegardes de candidatures exportées depuis le site : données personnelles, jamais dans le dépôt
+candidatures-*.json
+candidatures-*.csv
+.claude/settings.local.json
+# Brief privé (contexte personnel), hors du dépôt public
+CAHIER-DES-CHARGES.md

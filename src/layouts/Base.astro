@@ -1,0 +1,68 @@
+---
+import '@fontsource/fraunces/600.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { PAGES, ONGLETS, VERIFIE_LE, url } from '../site';
+
+interface Props { title: string; page: string; description?: string }
+const { title, page, description = 'Le chemin pour devenir professeure des écoles après un BTS, avec le suivi de tes candidatures.' } = Astro.props;
+const onglets = PAGES.filter(p => ONGLETS.includes(p.href));
+const autres = PAGES.filter(p => !ONGLETS.includes(p.href));
+const plusActif = autres.some(p => p.href === page);
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{page === '' ? 'Devenir prof des écoles' : `${title} · Devenir prof des écoles`}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1f5c4a" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href={url('icon.svg')} type="image/svg+xml" />
+    <link rel="manifest" href={url('manifest.webmanifest')} />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="top">
+      <a class="brand" href={url()}>Devenir prof <span>des écoles</span></a>
+      <nav class="top-nav" aria-label="Pages">
+        {PAGES.map(p => <a href={url(p.href)} aria-current={p.href === page ? 'page' : undefined}>{p.court}</a>)}
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <p>Infos vérifiées le {VERIFIE_LE} sur les sites officiels. <a href={url('sources/')}>Voir les sources</a>.</p>
+      <p>Tes candidatures restent sur cet appareil : rien n'est envoyé sur internet.</p>
+    </footer>
+
+    <nav class="tabs" aria-label="Navigation principale">
+      {onglets.map(p => (
+        <a href={url(p.href)} aria-current={p.href === page ? 'page' : undefined}><Icon name={p.icon} /><span>{p.court}</span></a>
+      ))}
+      <button type="button" class="tab-more" aria-haspopup="dialog" aria-current={plusActif ? 'page' : undefined} data-open-menu><Icon name="more" /><span>Plus</span></button>
+    </nav>
+
+    <dialog class="menu" aria-label="Toutes les pages">
+      <ul>
+        {PAGES.map(p => <li><a href={url(p.href)} aria-current={p.href === page ? 'page' : undefined}><Icon name={p.icon} />{p.label}</a></li>)}
+      </ul>
+      <form method="dialog"><button class="btn secondary">Fermer</button></form>
+    </dialog>
+
+    <script>
+      const menu = document.querySelector<HTMLDialogElement>('dialog.menu')!;
+      document.querySelector('[data-open-menu]')!.addEventListener('click', () => menu.showModal());
+      menu.addEventListener('click', e => { if (e.target === menu) menu.close(); });
+      if ('serviceWorker' in navigator && import.meta.env.PROD) {
+        navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {});
+      }
+    </script>
+  </body>
+</html>

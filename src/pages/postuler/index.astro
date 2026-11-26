@@ -1,0 +1,163 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import formations from '../../../data/formations.json';
+import { url } from '../../site';
+
+const uniq = (k: keyof (typeof formations)[number]) => [...new Set(formations.map(f => String(f[k])))].sort((a, b) => a.localeCompare(b, 'fr'));
+const regions = uniq('region');
+const niveaux = uniq('niveau');
+const plateformes = [...new Set(formations.map(f => (f.plateforme.startsWith('À confirmer') ? 'À confirmer' : f.plateforme)))].sort();
+const sorted = [...formations].sort((a, b) => (a.dateLimite || '9999').localeCompare(b.dateLimite || '9999') || a.region.localeCompare(b.region, 'fr'));
+const accesBadge: Record<string, string> = { 'oui': 'ok', 'au cas par cas': 'warn', 'non': 'danger' };
+const fmt = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title="Où postuler" page="postuler/">
+  <h1>Où postuler</h1>
+  <p class="lead">{formations.length} formations vérifiées une par une sur leur site officiel, dans toutes les régions. Elles mènent toutes à une licence qui permet de passer le CRPE.</p>
+  <div class="note warn">
+    <p>Les calendriers de candidature 2027 ne sont pas encore publiés. Chaque fiche donne le repère de l'année dernière quand il existe. Vérifie la date sur le lien officiel dès le mois de mars.</p>
+  </div>
+
+  <form class="filters card" role="search" aria-label="Filtrer les formations">
+    <div class="field">
+      <label for="q">Rechercher</label>
+      <input id="q" type="search" placeholder="Ville, université, licence…" autocomplete="off" />
+    </div>
+    <div class="filter-grid">
+      <div class="field">
+        <label for="f-region">Région</label>
+        <select id="f-region"><option value="">Toutes</option>{regions.map(r => <option>{r}</option>)}</select>
+      </div>
+      <div class="field">
+        <label for="f-niveau">Niveau d'entrée</label>
+        <select id="f-niveau"><option value="">Tous</option>{niveaux.map(n => <option>{n}</option>)}</select>
+      </div>
+      <div class="field">
+        <label for="f-bts">Accessible après un BTS</label>
+        <select id="f-bts"><option value="">Peu importe</option><option value="oui">Oui</option><option value="au cas par cas">Au cas par cas</option></select>
+      </div>
+      <div class="field">
+        <label for="f-plateforme">Plateforme</label>
+        <select id="f-plateforme"><option value="">Toutes</option>{plateformes.map(p => <option>{p}</option>)}</select>
+      </div>
+      <div class="field">
+        <label for="f-tri">Trier par</label>
+        <select id="f-tri"><option value="date">Date limite</option><option value="region">Région</option></select>
+      </div>
+    </div>
+    <p class="small muted" aria-live="polite"><span id="count">{formations.length}</span> formation(s) affichée(s)</p>
+  </form>
+
+  <ul class="list" id="list">
+    {sorted.map(f => (
+      <li class="card formation" data-id={f.id} data-region={f.region} data-niveau={f.niveau} data-bts={f.accesBTS}
+          data-plateforme={f.plateforme.startsWith('À confirmer') ? 'À confirmer' : f.plateforme}
+          data-date={f.dateLimite || ''} data-search={`${f.nom} ${f.etablissement} ${f.ville} ${f.region} ${f.academie}`.toLowerCase()}>
+        <div class="badges">
+          <span class="badge">{f.niveau}</span>
+          <span class={`badge ${accesBadge[f.accesBTS]}`}>Après un BTS : {f.accesBTS}</span>
+        </div>
+        <h2 class="f-title">{f.nom}</h2>
+        <p class="f-etab">{f.etablissement}</p>
+        <p class="small muted">{f.ville} · {f.region} · académie {f.academie === 'Toutes' ? 'peu importe (à distance)' : `de ${f.academie}`}</p>
+        <p class="small">{f.accesDetail}</p>
+        <dl class="small meta">
+          <dt>Plateforme</dt><dd>{f.plateforme}</dd>
+          <dt>Candidatures 2027</dt><dd>{f.dateLimite ? `Date limite : ${fmt(f.dateLimite)}` : f.periode2027}</dd>
+        </dl>
+        <div class="actions">
+          <button type="button" class="btn small" data-add>
+            <Icon name="plus" size={18} /><span>Ajouter à mes candidatures</span>
+          </button>
+          <a class="btn small secondary" href={f.lien} target="_blank" rel="noopener">Fiche officielle<span class="visually-hidden"> (nouvel onglet)</span></a>
+        </div>
+        <p class="small muted verif">Lien vérifié le {fmt(f.verifieLe)}</p>
+      </li>
+    ))}
+  </ul>
+  <p id="empty" class="card" hidden>Aucune formation ne correspond à ces filtres.</p>
+  <p class="small muted">Tu ne trouves pas ta ville ? L'Onisep liste toutes les <a href="https://www.onisep.fr/ressources/univers-formation/formations/post-bac/licence-mention-sciences-de-l-education-et-de-la-formation">licences Sciences de l'éducation</a> et toutes les <a href="https://www.onisep.fr/ressources/univers-formation/formations/post-bac/licence-mention-professorat-des-ecoles">licences Professorat des écoles</a>. Tu peux aussi ajouter une <a href={url('candidatures/')}>candidature libre</a>.</p>
+
+  <script type="application/json" id="formations-data" set:html={JSON.stringify(formations)} />
+</Base>
+
+<script>
+  import { load, save, blank } from '../../lib/store';
+  import { toast } from '../../lib/toast';
+
+  const data: any[] = JSON.parse(document.getElementById('formations-data')!.textContent!);
+  const byId = new Map(data.map(f => [f.id, f]));
+  const list = document.getElementById('list')!;
+  const items = [...list.querySelectorAll<HTMLLIElement>('li.formation')];
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const q = $<HTMLInputElement>('q'), region = $<HTMLSelectElement>('f-region'), niveau = $<HTMLSelectElement>('f-niveau'),
+    bts = $<HTMLSelectElement>('f-bts'), plateforme = $<HTMLSelectElement>('f-plateforme'), tri = $<HTMLSelectElement>('f-tri');
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+  function apply() {
+    const words = norm(q.value).split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const li of items) {
+      const d = li.dataset;
+      const show = words.every(w => norm(d.search!).includes(w))
+        && (!region.value || d.region === region.value)
+        && (!niveau.value || d.niveau === niveau.value)
+        && (!bts.value || d.bts === bts.value)
+        && (!plateforme.value || d.plateforme === plateforme.value);
+      li.hidden = !show;
+      if (show) n++;
+    }
+    $('count').textContent = String(n);
+    $('empty').hidden = n > 0;
+  }
+
+  function sort() {
+    const key = (li: HTMLLIElement) => tri.value === 'region' ? li.dataset.region! : (li.dataset.date || '9999') + li.dataset.region;
+    items.sort((a, b) => key(a).localeCompare(key(b), 'fr')).forEach(li => list.append(li));
+  }
+
+  function markAdded() {
+    const added = new Set(load().map(c => c.formationId).filter(Boolean));
+    for (const li of items) {
+      const btn = li.querySelector<HTMLButtonElement>('[data-add]')!;
+      const done = added.has(li.dataset.id);
+      btn.disabled = done;
+      btn.querySelector('span')!.textContent = done ? 'Déjà dans mes candidatures' : 'Ajouter à mes candidatures';
+    }
+  }
+
+  list.addEventListener('click', e => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-add]');
+    if (!btn) return;
+    const f = byId.get(btn.closest<HTMLLIElement>('li')!.dataset.id!);
+    const current = load();
+    if (current.some(c => c.formationId === f.id)) return markAdded();
+    current.push(blank({
+      formationId: f.id, formation: f.nom, etablissement: f.etablissement, ville: f.ville,
+      plateforme: f.plateforme, dateLimite: f.dateLimite || '', lien: f.lien,
+      notes: f.dateLimite ? '' : `Candidatures 2027 : ${f.periode2027}`,
+    }));
+    if (!save(current)) return toast("Impossible d'enregistrer : le stockage de ce navigateur est plein ou désactivé.");
+    markAdded();
+    toast(`Ajoutée à tes candidatures. <a href="${import.meta.env.BASE_URL}candidatures/">Voir le suivi</a>`);
+  });
+
+  [q, region, niveau, bts, plateforme].forEach(el => el.addEventListener('input', apply));
+  tri.addEventListener('change', sort);
+  document.querySelector('form.filters')!.addEventListener('submit', e => e.preventDefault());
+  markAdded();
+</script>
+
+<style>
+  .filter-grid { display: grid; gap: 0 .8rem; grid-template-columns: 1fr 1fr; align-items: end; }
+  @media (min-width: 700px) { .filter-grid { grid-template-columns: repeat(5, 1fr); } }
+  .list { list-style: none; padding: 0; margin: 0; }
+  .badges { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .4rem; }
+  .f-title { font-size: 1.1rem; margin: .2rem 0; }
+  .f-etab { font-weight: 600; margin: 0 0 .2rem; }
+  .meta { display: grid; grid-template-columns: auto 1fr; gap: .15rem .8rem; margin: 0 0 .8rem; }
+  .meta dt { color: var(--muted); }
+  .meta dd { margin: 0; }
+  .verif { margin: .6rem 0 0; }
+</style>

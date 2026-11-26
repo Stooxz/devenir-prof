@@ -1,0 +1,272 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { STATUTS } from '../../lib/store';
+import { url } from '../../site';
+---
+<Base title="Mes candidatures" page="candidatures/">
+  <h1>Mes candidatures</h1>
+  <p class="summary" id="summary" aria-live="polite">…</p>
+  <p class="small muted" id="urgent-line" hidden></p>
+
+  <div class="note warn" id="backup-reminder" hidden>
+    <p><strong>Pense à faire une sauvegarde.</strong> Tes candidatures sont stockées uniquement sur ce téléphone, dans ce navigateur. <span id="backup-age"></span></p>
+    <div class="actions"><button type="button" class="btn small" data-export-json>Sauvegarder maintenant</button></div>
+  </div>
+
+  <div class="toolbar">
+    <button type="button" class="btn" id="add"><Icon name="plus" size={18} />Ajouter une candidature</button>
+    <div class="seg" role="group" aria-label="Affichage">
+      <button type="button" class="btn small secondary" data-view="liste" aria-pressed="true">Liste</button>
+      <button type="button" class="btn small secondary" data-view="kanban" aria-pressed="false">Kanban</button>
+    </div>
+  </div>
+
+  <div id="empty" class="card" hidden>
+    <p><strong>Aucune candidature pour l'instant.</strong></p>
+    <p>Ajoute des formations depuis <a href={url('postuler/')}>Où postuler</a>, ou crée une candidature libre avec le bouton ci-dessus.</p>
+  </div>
+
+  <ul id="liste" class="cards"></ul>
+  <div id="kanban" class="kanban" hidden aria-label="Vue Kanban par statut"></div>
+
+  <details class="card backup">
+    <summary>Sauvegarde et export</summary>
+    <p class="small">La sauvegarde JSON permet de tout récupérer sur un autre téléphone ou après avoir vidé le navigateur. Le CSV s'ouvre dans Excel, LibreOffice ou Google Sheets.</p>
+    <div class="actions">
+      <button type="button" class="btn small" data-export-json>Sauvegarder (JSON)</button>
+      <label class="btn small secondary file-btn">Restaurer une sauvegarde<input type="file" id="import" accept="application/json,.json" class="visually-hidden" /></label>
+      <button type="button" class="btn small secondary" id="export-csv">Exporter pour un tableur (CSV)</button>
+    </div>
+    <p class="small muted" id="last-backup"></p>
+  </details>
+
+  <dialog id="form-dialog" aria-labelledby="form-title">
+    <form id="form" method="dialog">
+      <h2 id="form-title">Candidature</h2>
+      <div class="field"><label for="c-formation">Formation *</label><input id="c-formation" name="formation" required maxlength="300" /></div>
+      <div class="field"><label for="c-etablissement">Établissement</label><input id="c-etablissement" name="etablissement" maxlength="300" /></div>
+      <div class="two-cols">
+        <div class="field"><label for="c-ville">Ville</label><input id="c-ville" name="ville" maxlength="100" /></div>
+        <div class="field"><label for="c-plateforme">Plateforme</label><input id="c-plateforme" name="plateforme" maxlength="100" list="plateformes" /></div>
+      </div>
+      <datalist id="plateformes"><option>eCandidat</option><option>Parcoursup</option><option>Mon Master</option><option>Site de l'université</option><option>Courrier ou e-mail</option></datalist>
+      <div class="two-cols">
+        <div class="field"><label for="c-dateLimite">Date limite</label><input id="c-dateLimite" name="dateLimite" type="date" /></div>
+        <div class="field"><label for="c-statut">Statut</label><select id="c-statut" name="statut">{STATUTS.map(s => <option>{s}</option>)}</select></div>
+      </div>
+      <div class="field"><label for="c-dateEnvoi">Date d'envoi</label><input id="c-dateEnvoi" name="dateEnvoi" type="date" /></div>
+      <div class="field"><label for="c-lien">Lien</label><input id="c-lien" name="lien" type="url" placeholder="https://…" /></div>
+      <div class="field"><label for="c-notes">Notes</label><textarea id="c-notes" name="notes" maxlength="5000"></textarea></div>
+      <div class="actions">
+        <button type="submit" class="btn" value="save">Enregistrer</button>
+        <button type="button" class="btn secondary" id="cancel">Annuler</button>
+      </div>
+    </form>
+  </dialog>
+</Base>
+
+<script>
+  import { STATUTS, load, save, blank, normalize, sortByDeadline, summary, isUrgent, daysUntil, toCSV, toBackupJSON, parseBackup, merge, lastBackup, markBackup, type Candidature, type Statut } from '../../lib/store';
+  import { toast } from '../../lib/toast';
+
+  const VIEW_KEY = 'devenir-prof:vue';
+  const REMIND_DAYS = 14;
+  let list: Candidature[] = load();
+  let editingId: string | null = null;
+
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const fmt = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+  // Petit constructeur DOM : les données saisies passent toujours par textContent.
+  function h(tag: string, attrs: Record<string, any> = {}, ...kids: (Node | string | null | false)[]) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === undefined || v === null || v === false) continue;
+      if (k === 'class') el.className = v; else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const k of kids) if (k) el.append(k);
+    return el;
+  }
+
+  function persist() {
+    if (!save(list)) toast("Attention : impossible d'enregistrer sur cet appareil (stockage plein ou désactivé). Fais une sauvegarde JSON.");
+    render();
+  }
+
+  function setStatut(id: string, statut: Statut) {
+    const c = list.find(x => x.id === id);
+    if (!c || c.statut === statut) return;
+    c.statut = statut;
+    if (statut === 'Envoyée' && !c.dateEnvoi) c.dateEnvoi = today();
+    persist();
+    toast(`Statut : ${statut}`);
+  }
+
+  function deadlineBadge(c: Candidature) {
+    const n = daysUntil(c.dateLimite);
+    if (n === null) return h('span', { class: 'badge grey' }, 'Pas de date limite');
+    const label = n < 0 ? `Clôturée le ${fmt(c.dateLimite)}` : n === 0 ? "Date limite aujourd'hui" : `${fmt(c.dateLimite)} · dans ${n} jour${n > 1 ? 's' : ''}`;
+    return h('span', { class: `badge ${isUrgent(c) ? 'warn' : n < 0 ? 'grey' : 'info'}` }, label);
+  }
+
+  function statutSelect(c: Candidature, vue: string) {
+    const id = `${vue}-${c.id}`; // ids distincts entre la liste et le Kanban
+    const sel = h('select', { id, onchange: (e: Event) => setStatut(c.id, (e.target as HTMLSelectElement).value as Statut) },
+      ...STATUTS.map(s => h('option', { selected: s === c.statut }, s))) as HTMLSelectElement;
+    return h('div', { class: 'statut-field' }, h('label', { for: id, class: 'small' }, 'Statut'), sel);
+  }
+
+  function card(c: Candidature, compact = false) {
+    const urgent = isUrgent(c);
+    return h('li', { class: `card cand${urgent ? ' urgent' : ''}`, 'data-id': c.id, draggable: compact ? 'true' : undefined },
+      urgent ? h('p', { class: 'urgent-tag' }, '⏰ Échéance proche') : null,
+      h('h2', { class: 'cand-title' }, c.formation),
+      (c.etablissement || c.ville) ? h('p', { class: 'small' }, [c.etablissement, c.ville].filter(Boolean).join(' · ')) : null,
+      h('p', { class: 'cand-badges' }, deadlineBadge(c), c.plateforme ? h('span', { class: 'badge grey' }, c.plateforme) : null),
+      c.dateEnvoi ? h('p', { class: 'small muted' }, `Envoyée le ${fmt(c.dateEnvoi)}`) : null,
+      !compact && c.notes ? h('p', { class: 'small notes' }, c.notes) : null,
+      statutSelect(c, compact ? 'k' : 'l'),
+      h('div', { class: 'actions' },
+        c.lien ? h('a', { class: 'btn small secondary', href: c.lien, target: '_blank', rel: 'noopener' }, 'Lien') : null,
+        h('button', { type: 'button', class: 'btn small secondary', onclick: () => openForm(c) }, 'Modifier'),
+        h('button', { type: 'button', class: 'btn small danger', onclick: () => remove(c) }, 'Supprimer')),
+    );
+  }
+
+  function render() {
+    const sorted = sortByDeadline(list);
+    $('summary').textContent = summary(list);
+    const nUrgent = list.filter(c => isUrgent(c)).length;
+    $('urgent-line').hidden = !nUrgent;
+    $('urgent-line').textContent = nUrgent ? `${nUrgent} échéance${nUrgent > 1 ? 's' : ''} dans moins de 14 jours, en orange en haut de la liste.` : '';
+    $('empty').hidden = list.length > 0;
+
+    $('liste').replaceChildren(...sorted.map(c => card(c)));
+
+    $('kanban').replaceChildren(...STATUTS.map(s => {
+      const items = sorted.filter(c => c.statut === s);
+      const col = h('section', { class: 'col', 'data-statut': s, 'aria-label': s },
+        h('h2', { class: 'col-title' }, `${s} `, h('span', { class: 'badge grey' }, String(items.length))),
+        h('ul', { class: 'cards' }, ...items.map(c => card(c, true))));
+      col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('over'); });
+      col.addEventListener('dragleave', () => col.classList.remove('over'));
+      col.addEventListener('drop', e => { e.preventDefault(); col.classList.remove('over'); const id = e.dataTransfer?.getData('text/plain'); if (id) setStatut(id, s); });
+      return col;
+    }));
+    $('kanban').querySelectorAll<HTMLElement>('[draggable]').forEach(el => el.addEventListener('dragstart', e => { e.dataTransfer!.setData('text/plain', el.dataset.id!); e.dataTransfer!.effectAllowed = 'move'; }));
+
+    const last = lastBackup();
+    const age = last ? Math.floor((Date.now() - new Date(last).getTime()) / 86400000) : null;
+    $('last-backup').textContent = last ? `Dernière sauvegarde : ${new Date(last).toLocaleDateString('fr-FR')}.` : 'Aucune sauvegarde pour le moment.';
+    $('backup-reminder').hidden = !(list.length && (age === null || age >= REMIND_DAYS));
+    $('backup-age').textContent = age === null ? "Tu n'en as encore jamais fait." : `La dernière date d'il y a ${age} jours.`;
+  }
+
+  // --- Formulaire ---
+  const dialog = $<HTMLDialogElement>('form-dialog');
+  const form = $<HTMLFormElement>('form');
+  function openForm(c?: Candidature) {
+    editingId = c?.id ?? null;
+    $('form-title').textContent = c ? 'Modifier la candidature' : 'Nouvelle candidature';
+    const v = c ?? blank();
+    for (const k of ['formation', 'etablissement', 'ville', 'plateforme', 'dateLimite', 'statut', 'dateEnvoi', 'lien', 'notes'] as const) {
+      (form.elements.namedItem(k) as HTMLInputElement).value = v[k];
+    }
+    dialog.showModal();
+    $<HTMLInputElement>('c-formation').focus();
+  }
+  form.addEventListener('submit', e => {
+    if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const existing = list.find(c => c.id === editingId);
+    const next = normalize({ ...existing, ...data, id: existing?.id });
+    if (!next) return;
+    if (next.statut === 'Envoyée' && !next.dateEnvoi) next.dateEnvoi = today();
+    list = existing ? list.map(c => (c.id === existing.id ? next : c)) : [...list, next];
+    persist();
+    toast(existing ? 'Candidature modifiée.' : 'Candidature ajoutée.');
+  });
+  $('cancel').addEventListener('click', () => dialog.close());
+  $('add').addEventListener('click', () => openForm());
+
+  function remove(c: Candidature) {
+    if (!confirm(`Supprimer « ${c.formation} » ? Cette action est définitive (sauf si tu as une sauvegarde).`)) return;
+    list = list.filter(x => x.id !== c.id);
+    persist();
+    toast('Candidature supprimée.');
+  }
+
+  // --- Vues ---
+  function setView(v: string) {
+    $('liste').hidden = v !== 'liste';
+    $('kanban').hidden = v !== 'kanban';
+    document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+    try { localStorage.setItem(VIEW_KEY, v); } catch { /* préférence non mémorisée */ }
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view!)));
+
+  // --- Export / import ---
+  function download(name: string, text: string, type: string) {
+    const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name }) as HTMLAnchorElement;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  document.querySelectorAll('[data-export-json]').forEach(b => b.addEventListener('click', () => {
+    download(`candidatures-${today()}.json`, toBackupJSON(list), 'application/json');
+    markBackup(); render();
+    toast('Sauvegarde téléchargée. Garde ce fichier en lieu sûr (e-mail, cloud…).');
+  }));
+  $('export-csv').addEventListener('click', () => download(`candidatures-${today()}.csv`, toCSV(sortByDeadline(list)), 'text/csv;charset=utf-8'));
+  $<HTMLInputElement>('import').addEventListener('change', async e => {
+    const input = e.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    try {
+      const imported = parseBackup(await file.text());
+      if (!confirm(`Restaurer ${imported.length} candidature(s) depuis ce fichier ? Celles qui existent déjà seront mises à jour, aucune ne sera supprimée.`)) return;
+      list = merge(list, imported);
+      persist();
+      toast(`${imported.length} candidature(s) restaurée(s).`);
+    } catch (err) {
+      toast(`Import impossible : ${(err as Error).message}`);
+    }
+  });
+
+  let view = 'liste';
+  try { view = localStorage.getItem(VIEW_KEY) || 'liste'; } catch { /* défaut : liste */ }
+  setView(view);
+  render();
+</script>
+
+<!-- Global : les cartes sont créées en JavaScript, hors de portée des styles « scopés » d'Astro. -->
+<style is:global>
+  .summary { font-family: var(--font-title); font-size: 1.25rem; margin: 0 0 .3rem; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between; margin: 1rem 0; }
+  .seg { display: inline-flex; gap: .3rem; }
+  .seg [aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); }
+  .cards { list-style: none; padding: 0; margin: 0; }
+  .cand.urgent { border: 2px solid var(--warn); background: #fffaf4; }
+  .urgent-tag { color: var(--warn); font-weight: 600; font-size: .85rem; margin: 0 0 .2rem; }
+  .cand-title { font-size: 1.05rem; margin: 0 0 .25rem; }
+  .cand-badges { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .notes { white-space: pre-wrap; background: var(--bg); padding: .5rem .6rem; border-radius: 8px; }
+  .statut-field { margin: .2rem 0 .7rem; }
+  .statut-field label { margin-bottom: .15rem; }
+  .kanban { display: flex; gap: .8rem; overflow-x: auto; padding-bottom: .8rem; scroll-snap-type: x mandatory; }
+  @media (min-width: 900px) { .kanban { width: min(1400px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); } }
+  .col { flex: 0 0 min(82vw, 260px); scroll-snap-align: start; background: #f3efe6; border-radius: var(--radius); padding: .7rem; min-height: 160px; }
+  .col.over { outline: 3px dashed var(--accent); }
+  .col-title { font-size: 1rem; margin: 0 0 .6rem; display: flex; justify-content: space-between; align-items: center; }
+  .col .card { padding: .8rem; }
+  .col [draggable='true'] { cursor: grab; }
+  .file-btn { position: relative; }
+  .file-btn:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+  #form-dialog { border: 0; border-radius: var(--radius); width: min(94vw, 560px); padding: 1.1rem; max-height: 92vh; }
+  #form-dialog::backdrop { background: rgba(20, 30, 25, .45); }
+  #form-dialog h2 { margin-top: 0; }
+  .two-cols { display: grid; gap: 0 .8rem; grid-template-columns: 1fr 1fr; }
+  .backup { margin-top: 1.5rem; }
+</style>

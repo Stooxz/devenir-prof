@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import sources from '../../../data/sources.json';
+import formations from '../../../data/formations.json';
+import { VERIFIE_LE } from '../../site';
+const fmt = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title="Sources" page="sources/">
+  <h1>Sources</h1>
+  <p class="lead">Chaque information du site vient d'une page officielle, consultée le {VERIFIE_LE}. La formation des enseignants change vite : en cas de doute, c'est le site officiel qui a raison.</p>
+
+  {sources.map(g => (
+    <section class="card">
+      <h2>{g.groupe}</h2>
+      <ul>
+        {g.liens.map(l => <li><a href={l.url} target="_blank" rel="noopener">{l.titre}</a> <span class="small muted">· consulté le {fmt(l.consulteLe)}</span></li>)}
+      </ul>
+    </section>
+  ))}
+
+  <section class="card">
+    <h2>Fiches des formations</h2>
+    <p class="small muted">Les {formations.length} fiches de la page « Où postuler », chacune vérifiée sur le site de l'université ou de l'Onisep.</p>
+    <ul>
+      {formations.map(f => <li><a href={f.lien} target="_blank" rel="noopener">{f.etablissement} : {f.nom}</a> <span class="small muted">· consulté le {fmt(f.verifieLe)}</span></li>)}
+    </ul>
+  </section>
+</Base>

@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+const SRC_METIER = 'https://www.devenirenseignant.gouv.fr/etre-professeur-des-ecoles-67';
+const SRC_FAQ = 'https://www.devenirenseignant.gouv.fr/reforme-du-recrutement-et-de-la-formation-initiale-des-professeurs-les-reponses-vos-questions-1523';
+const SRC_REMU = 'https://www.devenirenseignant.gouv.fr/une-remuneration-qui-evolue-tout-au-long-de-la-carriere-64';
+const SRC_CRPE = 'https://www.devenirenseignant.gouv.fr/enseigner-de-la-maternelle-a-l-elementaire-le-crpe-1377';
+---
+<Base title="Comprendre le métier" page="metier/">
+  <h1>Comprendre le métier</h1>
+  <p class="lead">Le professeur des écoles enseigne de la petite section de maternelle au CM2. C'est un fonctionnaire de l'État, recruté par concours.</p>
+
+  <h2>Les missions</h2>
+  <ul>
+    <li>Apprendre aux élèves à lire, écrire et compter, et leur faire acquérir les savoirs fondamentaux.</li>
+    <li>Enseigner toutes les matières : français, mathématiques, histoire-géographie, sciences, langue vivante, musique, arts, sport, culture numérique.</li>
+    <li>Préparer les cours, évaluer les progrès de chaque élève tout au long de l'année.</li>
+    <li>Monter des projets (sorties, projets pédagogiques) avec l'équipe, les associations ou la mairie.</li>
+    <li>Échanger avec les familles et les intervenants extérieurs.</li>
+  </ul>
+  <p class="small muted">Source : <a href={SRC_METIER}>Être professeur des écoles</a>, devenirenseignant.gouv.fr.</p>
+
+  <h2>Les qualités attendues</h2>
+  <div class="grid two">
+    <div class="card"><h3>Rigueur et patience</h3><p>Expliquer clairement, recommencer autrement, suivre les progrès de chacun.</p></div>
+    <div class="card"><h3>Écoute et dialogue</h3><p>Capter l'attention des enfants et parler simplement avec les parents.</p></div>
+    <div class="card"><h3>Polyvalence</h3><p>Tout savoir enseigner demande une bonne culture générale.</p></div>
+    <div class="card"><h3>Sens du collectif</h3><p>Travailler en équipe d'école et avec des partenaires.</p></div>
+  </div>
+
+  <h2>Une semaine type</h2>
+  <div class="card">
+    <p><strong>24 heures d'enseignement par semaine</strong> devant la classe, plus <strong>108 heures par an</strong> pour le travail en équipe, les activités pédagogiques complémentaires et les conseils d'école.</p>
+    <p>À cela s'ajoutent la préparation des cours, les corrections et le suivi des relations avec les parents.</p>
+    <p class="small muted">Une journée ressemble souvent à ceci (exemple indicatif, l'emploi du temps change d'une école à l'autre) : accueil des élèves, français et mathématiques le matin, récréation, autres matières et projets l'après-midi, puis préparation du lendemain.</p>
+  </div>
+  <p class="small muted">Source : <a href={SRC_METIER}>Être professeur des écoles</a>.</p>
+
+  <h2>La rémunération</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Étape</th><th scope="col">Statut</th><th scope="col">Salaire net mensuel</th></tr></thead>
+      <tbody>
+        <tr><td>Master M2E, 1re année</td><td>Élève fonctionnaire</td><td>environ 1 400 €</td></tr>
+        <tr><td>Master M2E, 2e année</td><td>Fonctionnaire stagiaire, mi-temps en classe</td><td>à partir de 1 800 €</td></tr>
+        <tr><td>Après le master</td><td>Professeure titulaire</td><td><strong>à partir de 2 100 €</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Le salaire augmente ensuite avec l'ancienneté (échelons). Des missions en plus, volontaires (Pacte enseignant), sont payées 1 250 € bruts par an et par mission. En échange des deux années de master payées, il faut s'engager à servir 4 ans dans la fonction publique après la titularisation.</p>
+  <p class="small muted">Sources : <a href={SRC_FAQ}>Questions-réponses sur la réforme</a> (question 47) et <a href={SRC_REMU}>Une rémunération qui évolue</a>.</p>
+
+  <h2>Les débouchés et l'évolution</h2>
+  <ul>
+    <li>Un métier très recruteur : 14 295 personnes ont été admises à un CRPE en 2026, pour 322 506 enseignants du premier degré public en 2025-2026.</li>
+    <li>Changer d'école ou de niveau, enseigner à un autre public ou partir enseigner à l'étranger.</li>
+    <li>Évoluer vers d'autres fonctions de l'Éducation nationale : inspection, direction, psychologue de l'Éducation nationale…</li>
+    <li>Enseigner dans le privé sous contrat, avec un concours qui lui est propre (voir <a href="../parcours/">Mon parcours</a>).</li>
+  </ul>
+  <p class="small muted">Sources : <a href={SRC_METIER}>Être professeur des écoles</a>, <a href={SRC_CRPE}>Le CRPE</a>.</p>
+</Base>
