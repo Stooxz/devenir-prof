@@ -67,7 +67,7 @@
 ## Plateformes
 - Parcoursup 2027 (parcoursup.gouv.fr/calendrier) : carte des formations 17 déc. 2026 ; vœux 18 janv.–11 mars 2027 ; confirmation 1er avril 2027 ; admission 1er juin–10 juillet 2027 ; complémentaire 10 juin–9 sept. 2027. Parcoursup = L1 uniquement.
 - Mon Master (information.monmaster.gouv.fr/calendrier) : calendrier 2026 publié seulement (candidatures 17 févr.–17 mars 2026, admission 3–16 juin 2026). 2027 non publié.
-- eCandidat : plateforme propre à chaque université pour L2/L3. Repères 2026 : Lille 22 avr.–27 mai ; Paris Cité 11–18 mai ; USPN 10 mai–10 sept. ; Limoges 3 avr.–31 mai ; UPEC en juin ; Paris 8 avril–juin.
+- eCandidat : plateforme propre à chaque université pour L2/L3. Repères 2026 : Lille 22 avr.–27 mai ; Paris Cité 11–18 mai ; USPN 10 mai–10 sept. ; Limoges 3 avr.–31 mai ; UPEC en juin ; Paris 8 avril–juin ; Caen 18 mai–30 juin (unicaen.fr, page « deuxième ou troisième année »).
 
 ## Formations (voir data/formations.json) — constat
 - La plupart des L3 LPE ouvrent en septembre 2028 (Toulouse, Lille, Strasbourg, Paris, ULCO...). L3 LPE en 2027 : CY Cergy (bac+2, sur dossier), Clermont site de Moulins.
@@ -77,3 +77,8 @@
 ## Atouts
 - BAFA (jeunes.gouv.fr/bafa-bafd) : dès 16 ans ; formation générale ≥ 8 j, stage pratique ≥ 14 j, approfondissement ≥ 6 j.
 - Service civique (service-civique.gouv.fr) : 16-25 ans, 6 à 12 mois, ≥ 24 h/semaine, ~620 €/mois (504,98 € + 114,85 €, service-public.gouv.fr F13278).
+
+## Revérification du 27/11/2026
+- Les 31 pages de data/formations.json rouvertes : aucune date de candidature 2027 publiée (CY Cergy : « Calendrier des candidatures 2027 : à venir »). Toutes les `dateLimite` restent à `null`.
+- Calendrier CRPE 2028, Mon Master 2027-2028 et eCandidat 2027 : pas encore publiés. À revérifier à partir de février-mars 2027.
+- Liens : tous répondent (les 503 de devenirenseignant.gouv.fr venaient d'une limite de requêtes, OK en réessayant ; Parcoursup et Mon Master bloquent les robots, à ouvrir à la main).

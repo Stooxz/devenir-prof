@@ -1,5 +1,5 @@
 // Date affichée en bas de chaque page. À changer après chaque nouvelle vérification des sources.
-export const VERIFIE_LE = '26 novembre 2026';
+export const VERIFIE_LE = '27 novembre 2026';
 
 export const base = import.meta.env.BASE_URL; // « /devenir-prof/ »
 export const url = (path = '') => `${base}${path}`;
